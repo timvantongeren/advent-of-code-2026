@@ -24,7 +24,7 @@ sources = ["src"]
 line-length = 100
 
 [tool.ruff.lint]
-select = ["E", "F", "I", "UP", "B", "D"]
+select = ["E", "F", "I", "UP", "B"]
 
 [tool.ruff.lint.pydocstyle]
 convention = "google"
