@@ -10,7 +10,8 @@ requires-python = ">=3.13"
 dependencies = []
 
 [project.scripts]
-day1 = "day1.main:main"
+new = "helpers.cli:new"
+solve = "helpers.cli:solve"
 
 [build-system]
 requires = ["hatchling"]
