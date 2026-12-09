@@ -1,9 +1,12 @@
 PROGRAM = "obbvb"
 
+# Whoops misread that this is a repeating pattern, well this should work
+ROUTE = "roygbv" * 10000
+
 
 def solve(lines: list[str]) -> int:
     """Return the distance travelled when running ``PROGRAM`` on the route in ``lines``."""
-    return travelled(lines[0], PROGRAM)
+    return travelled(ROUTE, lines[0])
 
 
 class Robot:
