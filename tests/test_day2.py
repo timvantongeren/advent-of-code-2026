@@ -30,5 +30,14 @@ def test_part1(program, answer) -> None:
     assert part1.travelled(read_lines(2, 1, "test")[0], program) == answer
 
 
-def test_part2() -> None:
-    assert part2.solve(read_lines(2, 2, "test")) == PART2_EXAMPLE_ANSWER
+@pytest.mark.parametrize(
+    ("program", "answer"),
+    [
+        ("rybryb", 32),  # rrbbyy
+        ("vrvbvg", 33),
+        ("groovyyoyo", 55),
+        ("roygbvroygbvroygbv", 103),
+    ],
+)
+def test_part2(program, answer) -> None:
+    assert part2.solve([program]) == answer
