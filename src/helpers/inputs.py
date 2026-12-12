@@ -36,7 +36,25 @@ def read_lines(day: int, part: int, kind: InputKind) -> list[str]:
         FileNotFoundError: If the input file does not exist.
         ValueError: If the input file is empty, which means the input was not pasted yet.
     """
-    path = input_path(day, part, kind)
+    return read_named_lines(day, part, f"{kind}.txt")
+
+
+def read_named_lines(day: int, part: int, filename: str) -> list[str]:
+    """Read any file in a puzzle part's data folder as lines without trailing newlines.
+
+    Args:
+        day: Puzzle day.
+        part: Puzzle part, 1 or 2.
+        filename: File name inside ``data/day<day>/part<part>/``, e.g. ``test_map_1.txt``.
+
+    Returns:
+        The lines of the file.
+
+    Raises:
+        FileNotFoundError: If the file does not exist.
+        ValueError: If the file is empty, which means the input was not pasted yet.
+    """
+    path = DATA_DIR / f"day{day}" / f"part{part}" / filename
     lines = path.read_text().splitlines()
     if not lines:
         raise ValueError(f"{path.relative_to(ROOT)} is empty, paste the puzzle input in it")
